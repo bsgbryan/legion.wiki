@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
+
+# Architecture: selection, simulation and presentation
+
+[Home](Home) · [Worked example](Locked-door) · [Phase gates](Validation)
+
+**Approved direction.** A game selects functionality as data. Only ahead-of-time compiled Rust systems execute gameplay. A host supplies inputs to a private session and presents its results. A test harness should be able to replace the display, audio device and clock without changing any gameplay decision.
+
+```text
+Readable description → canonical compact binary ┐
+Reviewed Rust catalogs + target limits ────────┴→ hosted planner
+                                                   ↓
+                                      selected Rust + storage plan
+                                         ↙                  ↘
+                            linked AArch64 game          Wasm game
+                                  ↕                         ↕
+                                HOS                   Frea via typed SDK
+```
+
+## Three lifetimes
+
+1. **Build:** resolve schemas, requirements and system order. Generate specialized code once per target. The manifest is not an executable. The Wasm artifact already contains the gameplay; browser translation of Wasm to machine instructions is not a runtime game compiler.
+2. **Session:** validate a compatible level, limits and seed. Create independent state in supplied storage. Two sessions may share immutable assets, never a mutable random generator or command queue. Reset need not rebuild.
+3. **Tick:** accept one normalized command batch, run bounded work to completion, commit changes, then expose ordered events and a presentation packet. A render frame may repeat a packet or skip a drawing opportunity. Neither advances the world.
+
+## Alternatives and costs
+
+| Alternative | Attraction | Decision and cost |
+| --- | --- | --- |
+| Interpret scripts or dispatch JavaScript systems | Fast mechanic edits | Reject a second gameplay execution model and host crossings. New mechanics need a trusted Rust change and rebuild. |
+| Ship the entire catalog with a runtime selector | Universal artifact | Specialize instead. Check omitted code and data; track extra variants and build time. |
+| Run Wasm on both hosts | One binary | Link native code on HOS first. Avoid a bare-metal Wasm runtime; pay for two backends and replay checks. |
+| Give the renderer world access | Flexible queries | Pack bounded outputs instead. This can cost copies but permits storage changes and prevents renderer writes from becoming gameplay. |
+| Require identical rendering | Screenshot comparison | Require identical gameplay instead. Displays and visual fidelity can differ. |
+
+A manifest cannot make an unsafe catalog safe. Review extensions like application code. A linked game is not a sandboxed process, a requested service is not permission, and determinism alone does not provide networking, rollback or cheat prevention. No requirement puts every HOS service into an ECS.
+
+Next: [core execution](Portable-core) or [build selection](Build-pipeline).
