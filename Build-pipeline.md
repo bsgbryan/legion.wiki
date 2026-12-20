@@ -1,9 +1,58 @@
 <!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 
-# Build pipeline: consultation pending
+# Who decides, who checks, and what gets built?
 
-[Home](Home) · [Core](Portable-core) · [Determinism](Determinism)
+[Home](Home) · [Compositions](Compositions) · [Runtime architecture](Architecture) · [Validation](Validation)
 
-Bryan approved ahead-of-time Rust gameplay, trusted extensions at build time, human-readable authoring and a compact binary representation. The compiler should produce native code for HOS and Wasm for Frea. Hosts must not interpret gameplay instructions at runtime.
+**Authoring direction agreed; tooling not yet implemented.** A person explains what they want. An AI agent can interpret that request and propose a change. Deterministic tools check the proposal. Project policy determines who may accept it. A game must not depend on access to the model that helped create it.
 
-**Stop before Phase 24.** Bryan requested consultation on the catalog and manifest. No syntax, catalog contents, identifiers, ordering scheme, binary layout or compatibility policy is established by the examples on this wiki. The Phase 23 core and replay probe do not depend on any of them.
+## Four things worth keeping separate
+
+| Concern | Example from the [crystal](Compositions) | Why it matters |
+| --- | --- | --- |
+| Intent | “A red crystal gives ten more points of maximum health.” | Keep the purpose, not a private transcript. |
+| Resolved choices | At 3/10 finish at 3/20. Consume once on success. Persist through saves. | Record explicit requirements, accepted defaults, relevant conventions, examples and outstanding questions. |
+| Editable Composition | `RedCrystal` references a compatible, pinned `MaximumHealthUpgrade` with amount 10. | Review the actual dependencies, data, source, configuration and tests in version control. |
+| Derived binary manifest | Compact input for the build, derived from accepted choices and pinned inputs. | Regenerate and verify it without prompt replay. Never require hand-editing binary data. |
+
+These are responsibilities, not a requirement for four files. A model may make different suggestions tomorrow. Rebuilding yesterday’s accepted game must use the accepted definitions, code, resources, dependency versions, tools and target configuration, not tomorrow’s suggestion. Record enough information to explain changes. Reproducible inputs and deterministic gameplay are separate obligations; neither alone proves byte-identical binaries.
+
+Natural language is the primary interface, not the only one. A developer can inspect a diff, edit a number or replace a reference directly. The next request starts from those edits. If the description and definition disagree, surface the conflict instead of overwriting either. A visual editor, when appropriate, should edit the same definitions and pass the same checks. If it cannot represent a manual change, preserve it or decline the edit rather than silently discarding it.
+
+## Deterministic tools first
+
+Begin by making the following operations available to external agents and developers. These are proposed responsibilities, not command names, a wire format or a dependency on one editor.
+
+| Operation | Evidence returned to the caller |
+| --- | --- |
+| Discover | Candidates in permitted scopes, their origin and versions, and positive and negative examples. Semantic ranking can suggest candidates; it cannot certify them. |
+| Inspect | Contracts, requirements, dependencies, consumers, cost evidence, rights, limitations and target support. |
+| Propose | A reviewable change against a known revision. Show reuse, new code, affected consumers, assumptions, unresolved questions and required approvals without applying it. |
+| Validate | Deterministic diagnostics for the same inputs, explicit failures and missing evidence. Distinguish a policy denial from a compiler failure. |
+| Build and verify | Target artifacts, selected implementation, measured costs and test results tied to accepted inputs. Never substitute a new dependency silently. |
+
+Expose these through a provider-independent composition protocol. An editor agent, a local model and a future first-party Legion interface should all use the same tools. Keep model-specific conversation and discovery separate from validation. A first-party interface is optional and gets no extra authority. An author who stops using AI must still be able to inspect, edit, validate and rebuild the project.
+
+## Configurable trust boundaries
+
+Policies can be stricter for a shared project than for a private prototype. The following illustrates what a policy might allow, **not a grant of permission**. Missing or unclear policy means stop at a proposal. An agent may not change its own permissions, treat generated tests as approval or use a low-risk data edit to introduce executable work.
+
+| Change | Example | Boundary |
+| --- | --- | --- |
+| Local data or Composition | Adjust an approved upgrade from 10 to 12. | Automate only if policy allows that scope and the new value passes validation. |
+| New executable behavior | Add a Rust primitive for an effect that existing rules cannot express. | Require permission to generate, build, run and integrate it at each applicable stage. Treat new code as untrusted until reviewed under policy. Approval to edit data is insufficient. |
+| Shared behavior | Promote a local upgrade or change a rule used by several games. | Show consumers, migration, budgets, compatibility and rights. Require explicit maintainer approval for promotion and sensitive shared changes. |
+| Licensing or distribution | Share a private project definition in Legion. | Verify origin and permissions. New licensing boundaries need explicit human approval. Never infer publication rights from reuse. |
+| Privileged host work | Request persistent storage or change an HOS service. | Require human approval for privileged work. The host independently grants or denies actual service access. |
+
+Validate data separately from executable extensions. A reviewed manifest cannot make arbitrary Rust safe. Bound work, storage and arithmetic, reject unexpected imports and dependencies, and treat native code linked to HOS as part of the kernel trust boundary. On failure preserve the last accepted state, explain the failing requirement and propose a repair. Never weaken a test or silently escalate privileges to finish a task.
+
+## What ships
+
+Aim to specialize approved Rust systems ahead of time, including only required behavior. HOS links native code; Frea treats Wasm as a [black-box simulation](Hosts). Hosts supply ordered inputs, pacing and presentation. No AI inference, prompt replay, runtime rule interpreter, JavaScript gameplay systems, arbitrary plugins or per-entity host calls. A new rule may need a new build. Changing a sprite should not change the authoritative result. Verify [strict gameplay determinism](Determinism) rather than assuming it follows from using Rust.
+
+## Proposed sequence, not a release commitment
+
+Phase 23 delivered the [portable core](Portable-core). Next, exercise one small behavior such as the crystal before growing a large library. The proposed sequence is: behavioral contracts and Composition semantics (24), discovery and reuse (25), resolved definitions and binary manifest (26), agent tooling and approval workflow (27), specialization (28), Frea integration (29), HOS application SDK (30), then a shared game on both hosts (31). Develop deterministic operations before building an AI interface around them.
+
+**Consult Bryan before designing or implementing the build-time catalog or manifest.** The five authoring decisions do not choose a grammar, schemas, identifiers, binary layout, storage model, ordering scheme or compatibility policy. Examples on these pages are not specifications for those choices.

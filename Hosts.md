@@ -1,12 +1,12 @@
 <!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 
-# Phases 26–27 · Two adapters, one simulation
+# Two adapters, one simulation
 
 [Home](Home) · [Contract](Host-ABI) · [Shared game](Validation)
 
 **Planned integrations.** Each platform owns its devices, input mapping, pacing, presentation and service permissions. Neither implements a second version of the game rules.
 
-## Phase 26: Frea as a black-box client
+## Frea as a black-box client
 
 Instantiate the prebuilt Wasm game, negotiate the interface, reserve bounded exchange space and create a session. The TypeScript SDK should translate typed batches and checked results, not expose a world, component store, query API, per-entity getters or JavaScript system callbacks. Frea’s earlier Legion credits [Maxwell Forbes](https://maxwellforbes.com/posts/typescript-ecs-implementation/); retain that migration history. This design imports no TypeScript ECS implementation.
 
@@ -17,7 +17,7 @@ Instantiate the prebuilt Wasm game, negotiate the interface, reserve bounded exc
 
 A typed view can avoid one CPU copy; it does not eliminate packing or GPU upload. Count boundary calls, allocations, copied bytes and upload bytes separately. Test Bun for headless use and real browsers for memory growth, pacing and presentation. Neither substitutes for the other.
 
-## Phase 27: HOS application boundary
+## HOS application boundary
 
 Initially link the native game into the AArch64 image. No on-device Rust compiler, dynamic native loader, Wasm engine or new polling task is needed. Build on the statically linked desktop lifecycle without treating it as an already public SDK. Legion is optional application machinery, not the kernel scheduler.
 

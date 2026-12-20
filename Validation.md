@@ -16,6 +16,12 @@ Run `make test` in Legion. Install the Rust targets `aarch64-unknown-none-softfl
 | Conformance | Compare 17 integer counters at all 65 tick boundaries to independent reference values in Bun and native Rust. This is not proof of arbitrary game determinism. |
 | Specialization | Check the release Wasm fixture has no imports, one function export and a size under 64 KiB. Future generated games must also prove unused functionality is absent. |
 
+## Evidence for a proposed Composition
+
+Apply the same seven requirements to generated and handwritten behavior. For the [crystal](Compositions), derive the expected outcomes from the agreed examples before checking the code. Test the exact health change in isolation, then the full pickup, save and restore path. Measure work and storage against a stated budget. Flood duplicate contacts and exhaust command capacity; verify recovery. Check that invalid parameters and incompatible requirements fail with a precise cause, not a cascade. Compare canonical health, remaining pickups and ordered events after every completed tick on compatible targets. Inspect specialized outputs for unwanted systems, dependencies and host calls. These are future acceptance tests, not current results.
+
+A report should say which revision and targets were tested, what was measured, which checks were blocked and what the tests cannot establish. A model that wrote a function and a matching test can misunderstand the same requirement twice.
+
 ## The shared-game milestone
 
 Replay the [door example](Locked-door) from a compatible checkpoint and input recording. Compare logical state and ordered events after each tick on native Rust, browser Wasm and the Pi targets. Vary draw frequency and scheduling without changing inputs. Locate the first divergence, not just the final score. Cross-restore in both directions and reject incompatible saves without modifying live state. These remain acceptance criteria, not results.

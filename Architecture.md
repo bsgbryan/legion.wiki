@@ -17,6 +17,10 @@ Reviewed Rust catalogs + target limits ────────┴→ hosted pla
                                 HOS                   Frea via typed SDK
 ```
 
+## Before the build
+
+The author describes outcomes. An agent proposes [Compositions](Compositions), preserves manual edits and explains unresolved choices. The accepted definitions and pinned dependencies are build inputs. The [composition tools](Build-pipeline) must be usable independently of the conversation. The compiler should never need a model to rediscover which rules the author accepted.
+
 ## Three lifetimes
 
 1. **Build:** resolve schemas, requirements and system order. Generate specialized code once per target. The manifest is not an executable. The Wasm artifact already contains the gameplay; browser translation of Wasm to machine instructions is not a runtime game compiler.

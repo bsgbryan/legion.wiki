@@ -14,7 +14,7 @@ systems: Intent → ResolveDoor → CommitMove → ExtractView
 initial: player 4 at cell 2, keys 0; door 9 at cell 3, locked
 ```
 
-The author selects named catalog entries. The planner must check that the map exists, that player and door both fit, and that the door test sees the intended move before the position changes. It must not infer this ordering just because two systems write a movement request. `ExtractView` reads committed state only.
+An author might simply ask for a locked door that takes a key. The [Composition](Compositions) proposal should clarify whether unlocking and walking through take one press or two. The planner must check that the map exists, that player and door both fit, and that the door test sees the intended move before the position changes. It must not infer this ordering just because two systems write a movement request. `ExtractView` reads committed state only.
 
 ## Trace from a checkpoint after tick 99
 
