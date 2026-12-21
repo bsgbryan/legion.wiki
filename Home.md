@@ -6,7 +6,7 @@
 
 Start with **[Compositions: from a sentence to a game mechanic](Compositions)**. Follow one idea through clarification, reuse, tests and a change of mind. Then [try a locked door](Locked-door) to see why drawing twice must never collect an item or spend a key twice.
 
-**Today:** [Legion v0.1.0](https://github.com/bsgbryan/legion/tree/58e3a396032e735eb9a30bcf1e20c832aaa27181) provides the Phase 23 portable Rust ECS extracted from HOS. **Direction:** describe gameplay naturally, review editable Compositions, then compile Rust for HOS and Wasm for Frea. The authoring tools, catalog, manifest, game compiler and Frea SDK are not shipped.
+**Legion 0.2.0** combines the [portable ECS](Portable-core) with a separate Rust library for [Composition contracts](Composition-contracts). Try the village example to see four mechanics resolve into a single ordered plan. The tools validate descriptions; they do not generate a playable game. Natural-language authoring, the catalog, binary manifest, game compiler and Frea SDK are still planned.
 
 | Question | Design page |
 | --- | --- |

@@ -4,7 +4,7 @@
 
 [Home](Home) · [Architecture](Architecture) · [Next: specialization](Build-pipeline)
 
-**Implemented in v0.1.0.** The core comes from HOS `f531ccc`, `src/ecs.rs`, `src/ecs/runner.rs` and `src/ecs/tests.rs` ([history](Provenance)). An entity identifies a participant; a component holds one kind of data; a system applies a rule to matching data. A query for position and inventory should find a player without requiring every door to have an inventory.
+**Introduced in v0.1.0.** The 0.2.0 workspace keeps the same core implementation. HOS still pins the earlier revision; the [authoring library](Composition-contracts) is not part of its kernel. The core comes from HOS `f531ccc`, `src/ecs.rs`, `src/ecs/runner.rs` and `src/ecs/tests.rs` ([history](Provenance)). An entity identifies a participant; a component holds one kind of data; a system applies a rule to matching data. A query for position and inventory should find a player without requiring every door to have an inventory.
 
 | Portable Rust without std or a global heap | Host adapter |
 | --- | --- |

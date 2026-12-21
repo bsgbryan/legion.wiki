@@ -11,3 +11,7 @@ ChatGPT and its coding agents wrote these original documentation extensions from
 ## Composition authoring decisions
 
 Bryan Maynard chose Compositions, local creation with promotion proposals, risk-based approval, natural language with editable definitions and a future visual option, and provider-independent tools before a first-party AI interface. ChatGPT extended the existing Legion documentation from wiki `8f697db` in `Home.md`, `Architecture.md`, `Build-pipeline.md`, `Locked-door.md`, `Hosts.md`, `Validation.md` and `Provenance.md`, adding `Compositions.md` as a worked authoring guide. These are original explanations of that discussion under the existing Legion documentation terms, not imported implementations, software contracts or new grants. Catalog and manifest design still requires consultation with Bryan.
+
+## Phase 24 · Composition semantics
+
+Bryan Maynard chose recursive Compositions with explicit bindings instead of inheritance, native and declarative behavior, explicit failure contracts, separate definitions, variants and instances, and reuse from properties to simulations. ChatGPT extended the existing documentation at wiki `4a94817` under the recorded Legion terms in `Home.md`, `Architecture.md`, `Build-pipeline.md`, `Compositions.md`, `Portable-core.md`, `Validation.md` and `Provenance.md`, adding `Composition-contracts.md` to explain the 0.2.0 Rust tooling, examples and measured tests. Original explanations based on those decisions and the Legion workspace; no outside material or new grant. The catalog and manifest remain undecided.

@@ -4,7 +4,9 @@
 
 [Home](Home) · [Worked example](Locked-door) · [Phase gates](Validation)
 
-**Approved direction.** A game selects functionality as data. Only ahead-of-time compiled Rust systems execute gameplay. A host supplies inputs to a private session and presents its results. A test harness should be able to replace the display, audio device and clock without changing any gameplay decision.
+**Implemented in 0.2.0:** the hosted `legion-composition` library builds an in-memory [plan](Composition-contracts). Its owned collections are for development machines. The `bsgbryan-legion` core does not import it, allocate those collections or execute plans. Both packages have empty dependency lists.
+
+**Proposed pipeline.** A game selects functionality as data. Only ahead-of-time compiled Rust systems execute gameplay. A host supplies inputs to a private session and presents its results. A test harness should be able to replace the display, audio device and clock without changing any gameplay decision.
 
 ```text
 Readable description → canonical compact binary ┐

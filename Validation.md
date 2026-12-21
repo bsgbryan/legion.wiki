@@ -4,7 +4,7 @@
 
 [Home](Home) · [Determinism](Determinism) · [Provenance](Provenance)
 
-Run `make test` in Legion. Install the Rust targets `aarch64-unknown-none-softfloat` and `wasm32-unknown-unknown`, Clippy, Python 3.11+ and Bun. The checks apply to the compiled core, not a completed game engine.
+Run `make test` in Legion. Install the Rust targets `aarch64-unknown-none-softfloat` and `wasm32-unknown-unknown`, Clippy, Python 3.11+ and Bun. The table covers the portable core. Separate authoring checks follow; neither fixture is a completed game engine.
 
 | Required evidence | Current check and future obligation |
 | --- | --- |
@@ -15,6 +15,14 @@ Run `make test` in Legion. Install the Rust targets `aarch64-unknown-none-softfl
 | Diagnostics | Reject wrong schemas, foreign handles and changes during a tick. HOS separately verifies scheduler ownership with compiler diagnostics. |
 | Conformance | Compare 17 integer counters at all 65 tick boundaries to independent reference values in Bun and native Rust. This is not proof of arbitrary game determinism. |
 | Specialization | Check the release Wasm fixture has no imports, one function export and a size under 64 KiB. Future generated games must also prove unused functionality is absent. |
+
+## Phase 24 checks
+
+`make test` exercises domains, overrides, binding, cycles, access conflicts, failure support and budget arithmetic. The [village](Composition-contracts) is a separate consumer. Public API tests hit depth 32, expansion 256 and 256 siblings, reject one beyond each and exercise recovery. Unselected definitions cannot add rule paths or cost. Cargo metadata must show no dependencies for either package.
+
+On `aarch64-apple-darwin`, rustc 1.100.0-nightly `c656540d6`, one debug run took 21.72 ms for 1,000 pairs of rejected and successful validations of a two-child instance (three-second regression ceiling). Reproduce with `cargo test --locked -p legion-composition --test coverage repeated_recovery_budget -- --nocapture`. This is not a worst-case latency guarantee or Pi measurement.
+
+`make test_composition` compares native and Wasm observations with independent expected values: two plans, four diagnostics and an invalid request. The optimized hosted fixture measured 105,957 bytes (under 128 KiB), versus 21,886 bytes for the separate core replay (under 64 KiB). Both require zero imports and one function export. These checks do not demonstrate game specialization, executable rollback or a production ABI.
 
 ## Evidence for a proposed Composition
 

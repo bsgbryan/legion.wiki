@@ -4,7 +4,7 @@
 
 [Home](Home) · [Authoring tools and builds](Build-pipeline) · [Validation](Validation)
 
-**Agreed direction, not a shipped feature.** Legion’s primary authoring experience should be a conversation about what happens in a game. You should not need to know what an entity-component system is to ask for a crystal. You should be able to inspect every decision, correct it by hand and build without the original AI.
+**Implemented:** [Rust contracts, resolution and validation](Composition-contracts). **Still proposed:** the conversational workflow below. Legion’s primary authoring experience should be a conversation about what happens in a game. You should not need to know what an entity-component system is to ask for a crystal. You should be able to inspect every decision, correct it by hand and build without the original AI.
 
 > When the player touches a red crystal, increase their maximum health by ten points and make the crystal disappear.
 
