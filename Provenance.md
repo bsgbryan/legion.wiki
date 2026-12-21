@@ -31,3 +31,7 @@ Bryan Maynard approved provider-independent authoring, independent approval for 
 ## Phase 28 · Village specialization
 
 Bryan Maynard approved the eleven ahead-of-time specialization deliverables. ChatGPT extends the existing Legion documentation at wiki `5edc8d9` under the recorded MIT OR Apache-2.0 approval to the extent held. `Home.md`, `Architecture.md`, `Build-pipeline.md`, `Authoring-protocol.md`, `Validation.md`, this `Provenance.md` and new `Specialization.md` describe the closed village backend, actual artifact checks, LAP additions and remaining host work. Original explanations based on the approved direction, Legion source and local measurements. No imported implementation, external assets or new grants.
+
+## Illustrated runtime tour
+
+At Bryan Maynard’s request, ChatGPT extends the existing wiki documentation from `0ab6fcc` in `Home.md`, `Portable-core.md`, `Specialization.md` and `Provenance.md`. Original teaching examples and diagrams based on the Legion core and specialization tests. This is documentation under the recorded terms, not a new grant, new gameplay or approval of the future host ABI.

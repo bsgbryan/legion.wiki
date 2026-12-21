@@ -4,7 +4,7 @@
 
 [Home](Home) · [Architecture](Architecture) · [Next: specialization](Build-pipeline)
 
-**Introduced in v0.1.0.** The 0.2.0 workspace keeps the same core implementation. HOS still pins the earlier revision; the [authoring library](Composition-contracts) is not part of its kernel. The core comes from HOS `f531ccc`, `src/ecs.rs`, `src/ecs/runner.rs` and `src/ecs/tests.rs` ([history](Provenance)). An entity identifies a participant; a component holds one kind of data; a system applies a rule to matching data. A query for position and inventory should find a player without requiring every door to have an inventory.
+**Introduced in v0.1.0.** The 0.6.0 workspace retains this core; its fixed-role village uses a separate [specialized backend](Specialization). HOS still pins the earlier revision; the [authoring library](Composition-contracts) is not part of its kernel. The core comes from HOS `f531ccc`, `src/ecs.rs`, `src/ecs/runner.rs` and `src/ecs/tests.rs` ([history](Provenance)). An entity identifies a participant; a component holds one kind of data; a system applies a rule to matching data. A query for position and inventory should find a player without requiring every door to have an inventory.
 
 | Portable Rust without std or a global heap | Host adapter |
 | --- | --- |
@@ -13,6 +13,25 @@
 | Report pending, completion or a specific fault | Decide when to resume, idle, suspend or retire the session |
 
 The HOS starting limits are 128 entities, eight component IDs and eight systems. They are **not** a Legion ABI. Before scaling, check mask shifts, index widths, reserved values, generation wrap, queue sizes and multiplication overflow. Test the last legal slot, the next insertion and reuse after removal. Reject stale handles rather than letting an old reference mutate a new occupant.
+
+## Where did counter seventeen go?
+
+Picture seventeen counters on a table. One system updates them, eight at a time. After the first two turns, how many counters can the host inspect through `completed()`?
+
+None. Sixteen values may already have changed, but **the world is still on loan to the runner**. One row remains. That’s the difference between having done some useful work and having a result you can show someone.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Busy: First eight rows
+    Busy --> Busy: Next eight rows
+    Busy --> Idle: Last row and Ready
+    Idle --> Idle: Apply between ticks
+```
+
+For this particular [probe](https://github.com/bsgbryan/legion/blob/main/tests/probe.rs) there are no deferred operations. When a system queues structural changes, those need their own turns after the last query. `Pending` means resume; `Ready` means check the result. Neither means “try the same input again”.
+
+Run `make test_conformance` in the [prepared workspace](https://github.com/bsgbryan/legion#validation). Predict the last counter after one tick: it starts at 16 and the rule is `3 × value + 1`, so look for **49** on line 34 of `target/native.txt`. The first seventeen lines are the initial world. If you found 16 instead, check which boundary you sampled. [The oracle](https://github.com/bsgbryan/legion/blob/main/tests/compare.ts) checks every counter at all 65 boundaries.
 
 ## A turn is not a tick
 
