@@ -16,6 +16,10 @@ Run `make test` in Legion. Install the Rust targets `aarch64-unknown-none-softfl
 | Conformance | Compare 17 integer counters at all 65 tick boundaries to independent reference values in Bun and native Rust. This is not proof of arbitrary game determinism. |
 | Specialization | Check the release Wasm fixture has no imports, one function export and a size under 64 KiB. Future generated games must also prove unused functionality is absent. |
 
+## Phase 28 checks
+
+`make test_specialization` generates nine [specialized builds](Specialization). Compare 144,432 words per executing target against an independent oracle, including withheld partial results, exact events and busy rejection. Check named native symbols, source selection, zero Wasm imports, signatures and negative controls. A native 100,000-tick idle-input batch and each stateful Bun test loop have separate one-second regression ceilings. Bare-metal AArch64 compilation is not execution. `make test_protocol` now runs 20 scenarios; `make test_licensing` audits six packages and four edges.
+
 ## Phase 27 checks
 
 [Authoring protocol](Authoring-protocol): `make test_protocol` runs 13 black-box tests with disposable village directories. Rust tests also inject interruptions during publication and rollback. `make test_authoring` checks 145 native and Wasm observations including exact hunk bytes, costs and denied publication. On macOS arm64 with rustc 1.100.0-nightly c656540d6 and Bun 1.4.5, one optimized run took 99.2 ms for 128 native rejection/recovery cycles (budget three seconds). The stripped Wasm probe was 464,538 bytes, below 640 KiB, with no imports and one function export. These are hosted tests, not measurements of a game, editor integration, hardware durability or Pi performance.
@@ -36,7 +40,7 @@ One native debug run on `aarch64-apple-darwin` with rustc 1.100.0-nightly `c6565
 
 ## Phase 24 checks
 
-`make test` exercises domains, overrides, binding, cycles, access conflicts, failure support and budget arithmetic. The [village](Composition-contracts) is a separate consumer. Public API tests hit depth 32, expansion 256 and 256 siblings, reject one beyond each and exercise recovery. Unselected definitions cannot add rule paths or cost. Cargo metadata must show no dependencies for the core or Composition package; only the two hosted edges described in [Architecture](Architecture) are allowed.
+`make test` exercises domains, overrides, binding, cycles, access conflicts, failure support and budget arithmetic. The [village](Composition-contracts) is a separate consumer. Public API tests hit depth 32, expansion 256 and 256 siblings, reject one beyond each and exercise recovery. Unselected definitions cannot add rule paths or cost. Cargo metadata must show no dependencies for the core or Composition package; only the four hosted edges described in [Architecture](Architecture) are allowed.
 
 On `aarch64-apple-darwin`, rustc 1.100.0-nightly `c656540d6`, one debug run took 21.72 ms for 1,000 pairs of rejected and successful validations of a two-child instance (three-second regression ceiling). Reproduce with `cargo test --locked -p legion-composition --test coverage repeated_recovery_budget -- --nocapture`. This is not a worst-case latency guarantee or Pi measurement.
 

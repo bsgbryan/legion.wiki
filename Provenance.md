@@ -27,3 +27,7 @@ Bryan Maynard approved modular sources, logical identities, stable sorted depend
 ## Phase 27 · Authoring protocol
 
 Bryan Maynard approved provider-independent authoring, independent approval for mutations and separate consent for personal editor setup. ChatGPT extends the existing Legion wiki at `9a7d2f3` under the recorded MIT OR Apache-2.0 grant to the extent held. `Home.md`, `Architecture.md`, `Build-pipeline.md`, `Compositions.md`, `Reproducible-builds.md`, `Validation.md`, this `Provenance.md` and new `Authoring-protocol.md` explain Legion 0.5.0, its local CLI, MCP subset, validation and remaining boundaries. Original documentation based on Legion source, tests and Bryan’s decisions; no outside code, new grants or personal editor configuration.
+
+## Phase 28 · Village specialization
+
+Bryan Maynard approved the eleven ahead-of-time specialization deliverables. ChatGPT extends the existing Legion documentation at wiki `5edc8d9` under the recorded MIT OR Apache-2.0 approval to the extent held. `Home.md`, `Architecture.md`, `Build-pipeline.md`, `Authoring-protocol.md`, `Validation.md`, this `Provenance.md` and new `Specialization.md` describe the closed village backend, actual artifact checks, LAP additions and remaining host work. Original explanations based on the approved direction, Legion source and local measurements. No imported implementation, external assets or new grants.

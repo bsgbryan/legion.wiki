@@ -10,7 +10,7 @@ From 3/10, expect 3/30. That example resolves an ambiguity a type checker cannot
 
 ## Follow one edit
 
-From the Legion 0.5.0 workspace on Unix:
+From the Legion workspace on Unix:
 
 ```sh
 cargo build --locked -p legion-cli
@@ -24,10 +24,14 @@ target/debug/legion --json change.propose crates/composition/examples/village 'i
 4. Revalidate. Even an unrelated manual comment invalidates an old proposal. Do not replay a stale change. The local process retains one proposal and one pagination cursor; a one-shot command cannot continue another process’s review.
 5. Only a human at a trusted terminal should run `change.apply` with the intended edit. This builds a fresh review, not a redemption of a proposal ID. Read the actual diff before typing `APPLY`. Publication compares all inputs under the writer lock. Build and verify accepted LG26 separately. It is a requirements file, not executable gameplay.
 
+## Read-only build evidence in 0.6.0
+
+Use `build.plan`, `build.estimate` and `build.explain` for selected bindings, layout and rules. `build.compare` models a crystal amount without editing a file. `artifact.inspect` returns generated Rust and `artifact.verify` compares exact text, not binary identity. None of these operations accepts a path to execute or grants permission to build. Run the [trusted local comparison](Specialization) separately.
+
 ## Connecting an agent
 
-`legion mcp ROOT` exposes 18 tools over local stdio, including `legion_change_propose` and `legion_change_validate`. It cannot apply or recover. MCP is the transport; LAP is the authoring contract. Synchronous work cannot be interrupted by a later cancellation. Editor configuration needs separate consent. Check which tools and project information a provider can access: other shell or file tools do not inherit these restrictions.
+`legion mcp ROOT` exposes 24 tools as of 0.6.0 over local stdio, including `legion_change_propose` and `legion_change_validate`. It cannot apply or recover. MCP is the transport; LAP is the authoring contract. Synchronous work cannot be interrupted by a later cancellation. Editor configuration needs separate consent. Check which tools and project information a provider can access: other shell or file tools do not inherit these restrictions.
 
 The compiled village profile permits only two source files, the lock and optional history. Rust hosts can supply reviewed contracts. No arbitrary plugins, automatic code generation or persistent proposal database. Use a trusted local Unix directory with cooperating writers. Preserve interrupted journals for explicit terminal recovery. Atomic multi-file visibility to unrelated readers and physical power-loss durability are not guaranteed.
 
-[Hands-on guide and optional Zed settings](https://github.com/bsgbryan/legion/blob/main/AUTHORING.md) · [LAP v1 reference](https://github.com/bsgbryan/legion/blob/main/PROTOCOL.md) · [Next: proposed specialization](Build-pipeline)
+[Hands-on guide and optional Zed settings](https://github.com/bsgbryan/legion/blob/main/AUTHORING.md) · [LAP v1 reference](https://github.com/bsgbryan/legion/blob/main/PROTOCOL.md) · [Specialization](Specialization)
