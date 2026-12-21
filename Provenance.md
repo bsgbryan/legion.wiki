@@ -23,3 +23,7 @@ Bryan Maynard approved Composition-first discovery, hybrid interpretation with d
 ## Phase 26 · Reproducible builds
 
 Bryan Maynard approved modular sources, logical identities, stable sorted dependency locks, canonical target-neutral requirements, sectioned encoding, safe decoding, separate diagnostic and target plans, and explicit content boundaries. ChatGPT extends the existing Legion documentation from wiki `c9e4a37` in `Home.md`, `Architecture.md`, `Build-pipeline.md`, `Composition-contracts.md`, `Discovery-and-reuse.md`, `Validation.md` and `Provenance.md`, adding `Reproducible-builds.md`. Original explanations of Legion 0.4.0 and measured fixtures under the existing grant; no imported materials or new permissions.
+
+## Phase 27 · Authoring protocol
+
+Bryan Maynard approved provider-independent authoring, independent approval for mutations and separate consent for personal editor setup. ChatGPT extends the existing Legion wiki at `9a7d2f3` under the recorded MIT OR Apache-2.0 grant to the extent held. `Home.md`, `Architecture.md`, `Build-pipeline.md`, `Compositions.md`, `Reproducible-builds.md`, `Validation.md`, this `Provenance.md` and new `Authoring-protocol.md` explain Legion 0.5.0, its local CLI, MCP subset, validation and remaining boundaries. Original documentation based on Legion source, tests and Bryan’s decisions; no outside code, new grants or personal editor configuration.

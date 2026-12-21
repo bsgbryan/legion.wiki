@@ -6,6 +6,8 @@
 
 **Implemented through 0.3.0:** the [Catalog](Discovery-and-reuse) indexes explicitly visible contracts, checks candidates and ranks bounded reuse proposals; the hosted `legion-composition` library builds an in-memory [plan](Composition-contracts). Its owned collections are for development machines. The `bsgbryan-legion` core does not import it, allocate those collections or execute plans. Both packages have empty dependency lists.
 
+**Implemented in 0.5.0:** [LAP v1](Authoring-protocol) adds two hosted packages. The only dependency edges are `legion-cli` → `legion-authoring` → `legion-composition`. MCP and CLI share a dispatcher; only a trusted host can publish. Neither the portable ECS nor gameplay depends on an editor or model.
+
 **Implemented in 0.4.0:** [offline builds](Reproducible-builds) resolve explicit modules against selected, pinned implementations. LG26 and host feasibility plans are data, not executables.
 
 **Proposed pipeline.** A game selects functionality as data. Only ahead-of-time compiled Rust systems execute gameplay. A host supplies inputs to a private session and presents its results. A test harness should be able to replace the display, audio device and clock without changing any gameplay decision.

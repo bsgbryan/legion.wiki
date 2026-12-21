@@ -4,7 +4,7 @@
 
 [Home](Home) · [Compositions](Compositions) · [Runtime architecture](Architecture) · [Validation](Validation)
 
-**Current boundary:** [Phase 24](Composition-contracts) resolves and validates Rust descriptions. [Phase 25](Discovery-and-reuse) adds deterministic search, inspection, assessment and bounded reuse proposals. The following agent workflow is proposed. A person explains what they want. An AI agent can interpret that request and propose a change. Deterministic tools check the proposal. Project policy determines who may accept it. A game must not depend on access to the model that helped create it.
+**Current boundary:** [Phase 24](Composition-contracts) resolves and validates Rust descriptions. [Phase 25](Discovery-and-reuse) adds deterministic search, inspection, assessment and bounded reuse proposals. [Phase 26](Reproducible-builds) builds pinned requirements. [Phase 27](Authoring-protocol) implements the deterministic review workflow for the village. Conversational interpretation belongs to an external agent. A person explains what they want. An AI agent can interpret that request and propose a change. Deterministic tools check the proposal. Project policy determines who may accept it. A game must not depend on access to the model that helped create it.
 
 ## Four things worth keeping separate
 
@@ -21,7 +21,7 @@ Natural language is the primary interface, not the only one. A developer can ins
 
 ## Deterministic tools first
 
-Begin by making the following operations available to external agents and developers. These are proposed responsibilities, not command names, a wire format or a dependency on one editor.
+Compare the [implemented LAP operations](Authoring-protocol) with the broader goals below. These are proposed responsibilities, not command names, a wire format or a dependency on one editor.
 
 | Operation | Evidence returned to the caller |
 | --- | --- |
@@ -31,7 +31,7 @@ Begin by making the following operations available to external agents and develo
 | Validate | Deterministic diagnostics for the same inputs, explicit failures and missing evidence. Distinguish a policy denial from a compiler failure. |
 | Build and verify | Target artifacts, selected implementation, measured costs and test results tied to accepted inputs. Never substitute a new dependency silently. |
 
-Expose these through a provider-independent composition protocol. An editor agent, a local model and a future first-party Legion interface should all use the same tools. Keep model-specific conversation and discovery separate from validation. A first-party interface is optional and gets no extra authority. An author who stops using AI must still be able to inspect, edit, validate and rebuild the project.
+Extend the provider-independent authoring protocol as further operations become available. An editor agent, a local model and a future first-party Legion interface should all use the same tools. Keep model-specific conversation and discovery separate from validation. A first-party interface is optional and gets no extra authority. An author who stops using AI must still be able to inspect, edit, validate and rebuild the project.
 
 ## Configurable trust boundaries
 
@@ -53,6 +53,6 @@ Aim to specialize approved Rust systems ahead of time, including only required b
 
 ## Proposed sequence, not a release commitment
 
-Phase 23 delivered the [portable core](Portable-core). Phase 24 delivered [Composition semantics](Composition-contracts) and four worked mechanics. Phase 25 delivered [structured discovery and reuse](Discovery-and-reuse). Phase 26 delivered [resolved definitions and binary manifests](Reproducible-builds). The proposed next steps are agent tooling and approval workflow (27), specialization (28), Frea integration (29), HOS application SDK (30), then a shared game on both hosts (31). Develop deterministic operations before building an AI interface around them.
+Phase 23 delivered the [portable core](Portable-core). Phase 24 delivered [Composition semantics](Composition-contracts) and four worked mechanics. Phase 25 delivered [structured discovery and reuse](Discovery-and-reuse). Phase 26 delivered [resolved definitions and binary manifests](Reproducible-builds). Phase 27 delivered [agent tools and human review](Authoring-protocol). Proposed next steps are specialization (28), Frea integration (29), HOS application SDK (30), then a shared game on both hosts (31). Develop deterministic operations before building an AI interface around them.
 
 **Consult Bryan before permanent catalog storage, changing durable identity or incompatible format changes.** The [v1 specification](https://github.com/bsgbryan/legion/blob/main/FORMAT.md) defines the current build inputs, ordering and binary layout.

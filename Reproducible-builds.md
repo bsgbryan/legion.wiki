@@ -4,7 +4,7 @@
 
 [Home](Home) · [Discovery](Discovery-and-reuse) · [Format specification](https://github.com/bsgbryan/legion/blob/main/FORMAT.md) · [Validation](Validation)
 
-Run `cargo run --locked -p legion-composition --example build_game` from the Legion 0.4.0 workspace. The [village](https://github.com/bsgbryan/legion/tree/main/crates/composition/examples/village) uses four pinned packages, five instances and seven ordered rules. Its two gates share an implementation but pay separate storage and work costs. The example builds in memory; it does not write a new lock or compile a game.
+Run `cargo run --locked -p legion-composition --example build_game` from the Legion workspace. In 0.5.0 the [authoring tools](Authoring-protocol) also expose `lock.propose_update`, `manifest.build` and `manifest.verify` without rewriting accepted inputs. The [village](https://github.com/bsgbryan/legion/tree/main/crates/composition/examples/village) uses four pinned packages, five instances and seven ordered rules. Its two gates share an implementation but pay separate storage and work costs. The example builds in memory; it does not write a new lock or compile a game.
 
 ## What should appear in a diff?
 
