@@ -53,4 +53,4 @@ Support must match the exact ordered action names and failure policy. Two separa
 
 ## Where this stops
 
-This is an in-memory Rust API for development. The [Phase 25 Catalog](Discovery-and-reuse) builds on it without choosing a persistent schema, binary manifest, compiler, AI provider or host ABI. The [proposed pipeline](Build-pipeline) still requires consultation with Bryan before manifest design. The Wasm probe tests agreement on selected observations, not a runtime dependency for Frea or HOS.
+This is an in-memory Rust API for development. The [Phase 25 Catalog](Discovery-and-reuse) builds on it without choosing a persistent schema, binary manifest, compiler, AI provider or host ABI. The [Phase 26 build](Reproducible-builds) now pins these contracts and assembles LG26. The Wasm probe tests agreement on selected observations, not a runtime dependency for Frea or HOS.

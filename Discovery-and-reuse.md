@@ -48,4 +48,4 @@ Mandatory requirements come first. Review must cover every selected definition, 
 
 The default ordering minimizes declared work, then persistent bytes, then incremental code bytes. `Footprint` prioritizes incremental code, storage, then work. Ties favor fewer roots, unchanged defaults and fewer dependencies, with stable enumeration. Occurrence costs count repeatedly; already linked code adds no executable bytes. Missing estimates for unlinked code block selection. These are reviewed estimates, not measured game performance. Caller-provided review decisions are not a security sandbox or legal clearance.
 
-**Next boundary:** consult Bryan before permanent catalog storage, cross-project identifiers or binary manifest design. No publication, code generation, promotion or automatic integration follows from a proposal.
+**Next boundary:** [Phase 26](Reproducible-builds) adds durable IDs and binary requirements. Permanent catalog storage remains undecided. No publication, code generation, promotion or automatic integration follows from a proposal.

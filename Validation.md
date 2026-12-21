@@ -16,6 +16,12 @@ Run `make test` in Legion. Install the Rust targets `aarch64-unknown-none-softfl
 | Conformance | Compare 17 integer counters at all 65 tick boundaries to independent reference values in Bun and native Rust. This is not proof of arbitrary game determinism. |
 | Specialization | Check the release Wasm fixture has no imports, one function export and a size under 64 KiB. Future generated games must also prove unused functionality is absent. |
 
+## Phase 26 checks
+
+`make test_manifest` compares a complete 264-byte LG26 fixture and 244-byte lock on native and Wasm against independent TypeScript expectations. The Wasm test binary measured 349,943 bytes (under 384 KiB, no imports, one function export). This is hosted build machinery, not additional game runtime code. The portable core probe remained 21,886 bytes.
+
+`cargo test --locked -p legion-composition --test build -- --nocapture` checks every truncated prefix of a fixture, deterministic mutations, hidden invalid variant values, exact nested pins, semantic mismatch, budgets and recovery. A native debug run on `aarch64-apple-darwin`, Rust 1.100.0-nightly `c656540d6`, took 29.648 ms from synthetic source through checked decode for 255 top-level instances. The manifest was 23,624 bytes and the one-package lock 104 bytes (budgets: five seconds, 24 KiB and 128 bytes for this workload). These are not hardware game benchmarks. See [Reproducible builds](Reproducible-builds).
+
 ## Phase 25 checks
 
 Run `cargo test --locked -p legion-composition --test discovery -- --nocapture` for the [Catalog](Discovery-and-reuse) integration tests. They cover private scope isolation, ambiguous names, dependency cycles, repeated cost, missing authority, hard constraints, ranking, overlapping effects and 100 rounds of constrained three-way planning followed by recovery. The seven village requests run in `make test`. The overlap regression originally found two solutions where one would apply a boost twice.

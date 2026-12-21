@@ -19,3 +19,7 @@ Bryan Maynard chose recursive Compositions with explicit bindings instead of inh
 ## Phase 25 · Discovery and reuse
 
 Bryan Maynard approved Composition-first discovery, hybrid interpretation with deterministic checks, capability matching, bounded cooperative planning, authorized scopes, derived indexes and incremental cost ranking. ChatGPT extends the existing wiki from `2b7c17d` under its recorded Legion terms in `Home.md`, `Architecture.md`, `Build-pipeline.md`, `Compositions.md`, `Composition-contracts.md`, `Validation.md` and `Provenance.md`, adding `Discovery-and-reuse.md`. Original descriptions of Legion 0.3.0, the village contracts and test results, not outside material or a new grant. Persistent identity and manifest design remain undecided.
+
+## Phase 26 · Reproducible builds
+
+Bryan Maynard approved modular sources, logical identities, stable sorted dependency locks, canonical target-neutral requirements, sectioned encoding, safe decoding, separate diagnostic and target plans, and explicit content boundaries. ChatGPT extends the existing Legion documentation from wiki `c9e4a37` in `Home.md`, `Architecture.md`, `Build-pipeline.md`, `Composition-contracts.md`, `Discovery-and-reuse.md`, `Validation.md` and `Provenance.md`, adding `Reproducible-builds.md`. Original explanations of Legion 0.4.0 and measured fixtures under the existing grant; no imported materials or new permissions.

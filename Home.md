@@ -6,7 +6,7 @@
 
 Start with **[Compositions: from a sentence to a game mechanic](Compositions)**. Follow one idea through clarification, reuse, tests and a change of mind. Then [try a locked door](Locked-door) to see why drawing twice must never collect an item or spend a key twice.
 
-**Legion 0.3.0** combines the [portable ECS](Portable-core) with a separate Rust library for [Composition contracts](Composition-contracts). Try the village example to see four mechanics resolve into a single ordered plan. The tools validate descriptions; they do not generate a playable game. Try [discovery and reuse](Discovery-and-reuse) to see seven requests checked against the village. Natural-language authoring, the binary manifest, game compiler and Frea SDK are still planned.
+**Legion 0.4.0** combines the [portable ECS](Portable-core) with a separate Rust library for [Composition contracts](Composition-contracts). Try the village example to see four mechanics resolve into a single ordered plan. The tools validate descriptions; they do not generate a playable game. Try [discovery and reuse](Discovery-and-reuse) to see seven requests checked against the village. [Build the village manifest](Reproducible-builds) from editable definitions and a deterministic lock. Natural-language authoring, the game compiler and Frea SDK are still planned.
 
 | Question | Design page |
 | --- | --- |
