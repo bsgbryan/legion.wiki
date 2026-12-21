@@ -16,6 +16,14 @@ Run `make test` in Legion. Install the Rust targets `aarch64-unknown-none-softfl
 | Conformance | Compare 17 integer counters at all 65 tick boundaries to independent reference values in Bun and native Rust. This is not proof of arbitrary game determinism. |
 | Specialization | Check the release Wasm fixture has no imports, one function export and a size under 64 KiB. Future generated games must also prove unused functionality is absent. |
 
+## Phase 25 checks
+
+Run `cargo test --locked -p legion-composition --test discovery -- --nocapture` for the [Catalog](Discovery-and-reuse) integration tests. They cover private scope isolation, ambiguous names, dependency cycles, repeated cost, missing authority, hard constraints, ranking, overlapping effects and 100 rounds of constrained three-way planning followed by recovery. The seven village requests run in `make test`. The overlap regression originally found two solutions where one would apply a boost twice.
+
+One native debug run on `aarch64-apple-darwin` with rustc 1.100.0-nightly `c656540d6` built an index over 10,000 already prepared entries in 44.03 ms and performed 10,000 name-plus-effect queries in 18.43 ms. Each batch must stay under five seconds. The estimated index payload was 2,763,279 bytes (under 4 MiB), counting map key/value payload and string/posting capacities, not borrowed inputs, allocator overhead, map node slack or peak temporary memory. This is a host regression test, not Raspberry Pi performance.
+
+`make test_discovery` compares ten native/Wasm observations against independent Bun expectations, including ordering, exclusions by scope, incremental costs, exhaustion and diagnostics. With Bun 1.4.5 the optimized discovery fixture measured 190,765 bytes (under 256 KiB). Separate Composition and core fixtures measured 106,606 and 21,886 bytes respectively. All three require no imports and one function export. The runtime core remains independent of both hosted probes. These checks do not prove arbitrary code behavior or production specialization.
+
 ## Phase 24 checks
 
 `make test` exercises domains, overrides, binding, cycles, access conflicts, failure support and budget arithmetic. The [village](Composition-contracts) is a separate consumer. Public API tests hit depth 32, expansion 256 and 256 siblings, reject one beyond each and exercise recovery. Unselected definitions cannot add rule paths or cost. Cargo metadata must show no dependencies for either package.

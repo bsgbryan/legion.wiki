@@ -15,3 +15,7 @@ Bryan Maynard chose Compositions, local creation with promotion proposals, risk-
 ## Phase 24 · Composition semantics
 
 Bryan Maynard chose recursive Compositions with explicit bindings instead of inheritance, native and declarative behavior, explicit failure contracts, separate definitions, variants and instances, and reuse from properties to simulations. ChatGPT extended the existing documentation at wiki `4a94817` under the recorded Legion terms in `Home.md`, `Architecture.md`, `Build-pipeline.md`, `Compositions.md`, `Portable-core.md`, `Validation.md` and `Provenance.md`, adding `Composition-contracts.md` to explain the 0.2.0 Rust tooling, examples and measured tests. Original explanations based on those decisions and the Legion workspace; no outside material or new grant. The catalog and manifest remain undecided.
+
+## Phase 25 · Discovery and reuse
+
+Bryan Maynard approved Composition-first discovery, hybrid interpretation with deterministic checks, capability matching, bounded cooperative planning, authorized scopes, derived indexes and incremental cost ranking. ChatGPT extends the existing wiki from `2b7c17d` under its recorded Legion terms in `Home.md`, `Architecture.md`, `Build-pipeline.md`, `Compositions.md`, `Composition-contracts.md`, `Validation.md` and `Provenance.md`, adding `Discovery-and-reuse.md`. Original descriptions of Legion 0.3.0, the village contracts and test results, not outside material or a new grant. Persistent identity and manifest design remain undecided.

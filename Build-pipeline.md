@@ -4,7 +4,7 @@
 
 [Home](Home) · [Compositions](Compositions) · [Runtime architecture](Architecture) · [Validation](Validation)
 
-**Current boundary:** [Phase 24](Composition-contracts) resolves and validates Rust descriptions. The following agent workflow is proposed. A person explains what they want. An AI agent can interpret that request and propose a change. Deterministic tools check the proposal. Project policy determines who may accept it. A game must not depend on access to the model that helped create it.
+**Current boundary:** [Phase 24](Composition-contracts) resolves and validates Rust descriptions. [Phase 25](Discovery-and-reuse) adds deterministic search, inspection, assessment and bounded reuse proposals. The following agent workflow is proposed. A person explains what they want. An AI agent can interpret that request and propose a change. Deterministic tools check the proposal. Project policy determines who may accept it. A game must not depend on access to the model that helped create it.
 
 ## Four things worth keeping separate
 
@@ -53,6 +53,6 @@ Aim to specialize approved Rust systems ahead of time, including only required b
 
 ## Proposed sequence, not a release commitment
 
-Phase 23 delivered the [portable core](Portable-core). Phase 24 delivered [Composition semantics](Composition-contracts) and four worked mechanics. The proposed next steps are discovery and reuse (25), resolved definitions and binary manifest (26), agent tooling and approval workflow (27), specialization (28), Frea integration (29), HOS application SDK (30), then a shared game on both hosts (31). Develop deterministic operations before building an AI interface around them.
+Phase 23 delivered the [portable core](Portable-core). Phase 24 delivered [Composition semantics](Composition-contracts) and four worked mechanics. Phase 25 delivered [structured discovery and reuse](Discovery-and-reuse). The proposed next steps are resolved definitions and binary manifest (26), agent tooling and approval workflow (27), specialization (28), Frea integration (29), HOS application SDK (30), then a shared game on both hosts (31). Develop deterministic operations before building an AI interface around them.
 
-**Consult Bryan before designing or implementing the build-time catalog or manifest.** The five authoring decisions do not choose a grammar, schemas, identifiers, binary layout, storage model, ordering scheme or compatibility policy. Examples on these pages are not specifications for those choices.
+**Consult Bryan before designing or implementing permanent catalog storage, cross-project identifiers or the manifest.** The five authoring decisions do not choose a grammar, schemas, identifiers, binary layout, storage model, ordering scheme or compatibility policy. Examples on these pages are not specifications for those choices.
