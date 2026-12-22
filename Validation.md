@@ -54,7 +54,13 @@ A report should say which revision and targets were tested, what was measured, w
 
 ## The island experiment
 
-**Proposed acceptance exercise, not a runnable demo.** See the [Ferry contract and golden checkpoint](https://github.com/bsgbryan/legion/blob/main/WORLD.md) for the precise headless fixture. The view-switching exercise needs the later hosts. Start with a stream, a footbridge, a ferry, a witness and an operator. Add the garden, fishery and workshop only when we can explain the first queue. Fix the initial state, seeds, rules and a schedule: the crossing fails at tick 10, a trusted report arrives at 12, and the operator requests help at 13 only if warned. No other evidence arrives before 14. These numbers describe a test fixture, not universal social behavior.
+**Headless proof in 0.7.0; the full island is still proposed.** From a trusted Legion checkout with the tools above plus TypeScript (`tsc`) and `nm`, run `make test_world`. Before reading the output, predict whether removing the viewer should also remove the warning.
+
+`full` exercises action authorization, dock views and optional reporting. `quiet` strips command authorization and the dock projection but retains delivery. `silent` also strips sending. All three contain a trusted test recorder, not a player-facing interface. `nm` checks the selected native functions. The Wasm checks exercise behavior, allowed exports, zero imports and a 16 KiB size ceiling; size is not evidence of removal.
+
+Expect 600 boundaries per target and 1,160 restore comparisons **each way per profile**. At the first differing byte, compare the input flags and tick with [the oracle](https://github.com/bsgbryan/legion/blob/main/WORLD.md#11-the-ferry-oracle). Restore on the same boundary should reproduce state without repeating an event. Advance one tick to see the pending consequence. Native Rust and Bun ran on the same Mac; no browser, Pi execution or graphical view switching is implied.
+
+ See the [Ferry contract and golden checkpoint](https://github.com/bsgbryan/legion/blob/main/WORLD.md) for the precise headless fixture. The view-switching exercise needs the later hosts. Start with a stream, a footbridge, a ferry, a witness and an operator. Add the garden, fishery and workshop only when we can explain the first queue. Fix the initial state, seeds, rules and a schedule: the crossing fails at tick 10, a trusted report arrives at 12, and the operator requests help at 13 only if warned. No other evidence arrives before 14. These numbers describe a test fixture, not universal social behavior.
 
 | Experiment | Expected evidence |
 |---|---|

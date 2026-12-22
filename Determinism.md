@@ -31,6 +31,10 @@ At a completed boundary encode game and rules identity, gameplay content version
 
 Validate compatibility, bounds, references and capacities into staging storage before replacing live state. Reject an unsupported version or insufficient staging space without changing the current session. Rebuild derived caches, invalidate old views, rebase host pacing and resume at the next tick. Do not replay the last cue as a new event. Version migrations require explicit tests; neither a matching ABI nor deterministic execution guarantees save compatibility.
 
+## A checkpoint you can inspect
+
+In the [Ferry proof](https://github.com/bsgbryan/legion/blob/main/WORLD.md#10-ferry-checkpoint-candidate-f291), byte 40 is the low byte of a little-endian delivery tick. At 11, with reporting enabled, expect 12. After delivery expect zero. The operator now remembers the warning; the pending message has gone. Restoring either record must not produce a fresh event until the next tick. [Run the experiment](Validation#the-island-experiment). This is evidence for one closed schedule, not arbitrary saves.
+
 ## Diagnose the first difference
 
 Keep fixture identity, seed and batches. Compare canonical bytes and ordered event lists tick by tick; digests can locate a candidate mismatch, but inspect the actual differing fields. Report the earliest tick, entity/component or event index, expected and observed values, target, plan and toolchain. Replay from the preceding good checkpoint. If state matches but events differ, check emission order before debugging the renderer.

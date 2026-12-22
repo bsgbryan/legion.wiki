@@ -49,7 +49,7 @@ A manifest cannot make an unsafe catalog safe. Review extensions like applicatio
 
 ## Who told the ferry operator?
 
-**Design exercise, not a shipped agent system.** Suppose the bridge goes down at dawn. The operator is around the bend. Before the first passengers arrive, what could possibly make her put a second boat in the water?
+**The Ferry in 0.7.0 proves a small part of this story.** Run [the headless test](Validation#the-island-experiment) for typed testimony and one decision. Richer planning, language and social models remain design exercises. Suppose the bridge goes down at dawn. The operator is around the bend. Before the first passengers arrive, what could possibly make her put a second boat in the water?
 
 ```mermaid
 sequenceDiagram

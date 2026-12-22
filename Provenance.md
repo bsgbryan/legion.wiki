@@ -43,3 +43,7 @@ Bryan Maynard approved independent worlds, composable participation, model-free 
 ## Phase 29 · The Ferry contract
 
 Bryan Maynard approved the world contract plan. ChatGPT extended existing wiki guidance from `01190be` in `Build-pipeline.md`, `Validation.md`, `Host-ABI.md` and `Provenance.md` to direct readers to the design and separate expected traces from measurements. Original documentation under the existing terms, no third-party material, production ABI or new grant.
+
+## Phase 29 · Headless Ferry evidence
+
+Bryan Maynard approved the headless Ferry deliverables. ChatGPT extended existing wiki documentation from `931ffae` in `Home.md`, `Architecture.md`, `Portable-core.md`, `Build-pipeline.md`, `Validation.md`, `Host-ABI.md`, `Determinism.md` and `Provenance.md`. Original explanations of the Legion 0.7.0 fixture, measured checks and limits under the existing terms. No imported implementation, grant change or publication approval.
