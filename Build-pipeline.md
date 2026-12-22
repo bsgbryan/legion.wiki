@@ -59,7 +59,7 @@ Bryan Maynard chose a persistent, observable world as the first shared destinati
 
 | Proposed phase | Question to settle | Evidence to seek |
 |---|---|---|
-| 29 · [World contract](https://github.com/bsgbryan/legion/blob/main/ARCHITECTURE.md#a-world-without-a-player) | What persists when nobody is connected? | Small headless proofs of time, identity, knowledge, participation, bounded work and compatible restore. No production ABI yet. |
+| 29 · [World contract](https://github.com/bsgbryan/legion/blob/main/WORLD.md) | What persists when nobody is connected? | Small headless proofs of time, identity, knowledge, participation, bounded work and compatible restore. No production ABI yet. |
 | 30 · [Frea](Hosts#frea-as-a-black-box-client) | Can a browser join, present and leave safely? | Versioned Wasm interface and typed SDK, real browser tests, ordered input, permitted views, recovery and measured transfer costs. Review migration separately. |
 | 31 · [HOS](Hosts#hos-application-boundary) | Can a native host run the same rules within its limits? | Application lifecycle, explicit grants, bounded scheduling, checkpoint handoff and both emulated boards. |
 | 32 · [Persistent island](Validation#the-island-experiment) | Does the same history survive a change of perspective? | Unattended, observed and inhabited runs; native and browser cross-restore with authorized 2D and 3D views. |

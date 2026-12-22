@@ -4,7 +4,7 @@
 
 [Home](Home) · [Host adapters](Hosts) · [Failure tests](Validation)
 
-**Proposed interface sketch.** Names, signatures, widths and error tags illustrate a reviewable contract, not shipped exports or a frozen wire format. The native adapter and TypeScript SDK should provide the same semantics without sharing Rust object layouts. Frea treats each session as a black box.
+**Historical interface sketch.** The [Phase 29 world design](https://github.com/bsgbryan/legion/blob/main/WORLD.md) comes first. A player batch and camera frame below illustrate one possible game, not requirements for a sealed world. Names, signatures, widths and error tags illustrate a reviewable contract, not shipped exports or a frozen wire format. The native adapter and TypeScript SDK should provide the same semantics without sharing Rust object layouts. Frea treats each session as a black box.
 
 ## Values, not entity access
 

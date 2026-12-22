@@ -39,3 +39,7 @@ At Bryan Maynard’s request, ChatGPT extends the existing wiki documentation fr
 ## Worlds without players
 
 Bryan Maynard approved independent worlds, composable participation, model-free autonomy and the island integration goal. ChatGPT extended the existing wiki from `3aca528` in `Home.md`, `Architecture.md`, `Hosts.md`, `Build-pipeline.md`, `Validation.md` and `Provenance.md` with original examples, diagrams and proposed checks. Existing documentation terms above apply. No outside implementation, new grant, shipped world contract or approval to run a model.
+
+## Phase 29 · The Ferry contract
+
+Bryan Maynard approved the world contract plan. ChatGPT extended existing wiki guidance from `01190be` in `Build-pipeline.md`, `Validation.md`, `Host-ABI.md` and `Provenance.md` to direct readers to the design and separate expected traces from measurements. Original documentation under the existing terms, no third-party material, production ABI or new grant.

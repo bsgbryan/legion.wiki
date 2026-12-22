@@ -54,7 +54,7 @@ A report should say which revision and targets were tested, what was measured, w
 
 ## The island experiment
 
-**Proposed acceptance exercise, not a runnable demo.** Start with a stream, a footbridge, a ferry, a witness and an operator. Add the garden, fishery and workshop only when we can explain the first queue. Fix the initial state, seeds, rules and a schedule: the crossing fails at tick 10, a trusted report arrives at 12, and the operator requests help at 13 only if warned. No other evidence arrives before 14. These numbers describe a test fixture, not universal social behavior.
+**Proposed acceptance exercise, not a runnable demo.** See the [Ferry contract and golden checkpoint](https://github.com/bsgbryan/legion/blob/main/WORLD.md) for the precise headless fixture. The view-switching exercise needs the later hosts. Start with a stream, a footbridge, a ferry, a witness and an operator. Add the garden, fishery and workshop only when we can explain the first queue. Fix the initial state, seeds, rules and a schedule: the crossing fails at tick 10, a trusted report arrives at 12, and the operator requests help at 13 only if warned. No other evidence arrives before 14. These numbers describe a test fixture, not universal social behavior.
 
 | Experiment | Expected evidence |
 |---|---|
