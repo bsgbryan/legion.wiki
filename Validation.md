@@ -52,6 +52,21 @@ Apply the same seven requirements to generated and handwritten behavior. For the
 
 A report should say which revision and targets were tested, what was measured, which checks were blocked and what the tests cannot establish. A model that wrote a function and a matching test can misunderstand the same requirement twice.
 
-## The shared-game milestone
+## The island experiment
+
+**Proposed acceptance exercise, not a runnable demo.** Start with a stream, a footbridge, a ferry, a witness and an operator. Add the garden, fishery and workshop only when we can explain the first queue. Fix the initial state, seeds, rules and a schedule: the crossing fails at tick 10, a trusted report arrives at 12, and the operator requests help at 13 only if warned. No other evidence arrives before 14. These numbers describe a test fixture, not universal social behavior.
+
+| Experiment | Expected evidence |
+|---|---|
+| Run sealed, with no participant or renderer | At 10 the crossing is blocked. At 11 the operator still expects normal traffic. At 12 her belief changes. At 13 there is one request, not a guaranteed boat. |
+| Remove the report, keeping the failure | No request at 13. If one appears, look for a planner reading global truth. Restore the report to reproduce the original trace. |
+| Attach a passive viewer, skip frames and mute audio | Identical completed state and ordered events, including the report. A resident view cannot inspect private testimony merely by zooming out. |
+| Join, issue a permitted command and relinquish control | Replay the accepted input at the same boundary. Preserve identity and memories. Reject a stale controller without altering state. |
+| Save after 11 and restore in each direction | The in-flight report arrives once. Compare the remaining trace against uninterrupted execution. Reject incompatible data without replacing live state. |
+| Switch between 2D and 3D | Compare allowed routes, sight, interactions and disclosures. A matching final position alone cannot detect a leaked shortcut. |
+
+When traces disagree, find the first divergent completed tick. Compare pending work and knowledge sources before looking at pictures. Test-only access to private state for comparison does not belong in the observer API. [Why the report matters](Architecture#who-told-the-ferry-operator).
+
+## Keep the smaller game regression
 
 Replay the [door example](Locked-door) from a compatible checkpoint and input recording. Compare logical state and ordered events after each tick on native Rust, browser Wasm and the Pi targets. Vary draw frequency and scheduling without changing inputs. Locate the first divergence, not just the final score. Cross-restore in both directions and reject incompatible saves without modifying live state. These remain acceptance criteria, not results.

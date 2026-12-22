@@ -47,4 +47,35 @@ The author describes outcomes. An agent proposes [Compositions](Compositions), p
 
 A manifest cannot make an unsafe catalog safe. Review extensions like application code. A linked game is not a sandboxed process, a requested service is not permission, and determinism alone does not provide networking, rollback or cheat prevention. No requirement puts every HOS service into an ECS.
 
-Next: [core execution](Portable-core) or [build selection](Build-pipeline).
+## Who told the ferry operator?
+
+**Design exercise, not a shipped agent system.** Suppose the bridge goes down at dawn. The operator is around the bend. Before the first passengers arrive, what could possibly make her put a second boat in the water?
+
+```mermaid
+sequenceDiagram
+    participant W as World
+    participant A as Witness
+    participant B as Operator
+    W->>A: Crossing fails within sight
+    A->>B: Report the closure
+    B->>B: Weigh source and prior evidence
+    B->>W: Request another boat
+```
+
+Erase the message. The bridge is still down, but in this example the reason to call for help is gone. A renderer can omit a line of speech. It cannot erase the report.
+
+### Give residents something to talk about
+
+Model agents as entities with selected capabilities, not a mandatory character hierarchy. Perception limits what an individual can learn. A memory can distinguish a firsthand observation from an old rumor, retaining source, time and confidence. Relationships, needs, preferences and promises inform goals. A bounded planner considers available actions; it cannot grant itself a boat. The world checks the request against actual ownership, availability and conditions.
+
+A reported closure can outlive the closure. Repair the bridge while the witness is walking to the dock. The operator can now sincerely repeat something false. Asking her what she believes and inspecting the bridge should give different answers. An omniscient dialogue lookup would erase that distinction.
+
+Separate **knowledge**, **intent** and **expression**. An agent can warn another through a structured event without generating a sentence. The same intention can inform a permitted participant through text, speech or an icon. If ambiguity or language comprehension affects a decision, model that in the simulation too. A missing translation must not turn a refusal into a promise.
+
+Use compiled rules for decisions and communication, with no runtime model dependency. A procedural grammar and reviewed authoring assistance are possible starting points. Free-form model output cannot reliably guarantee faithful meaning. Runtime realization would need separate approval, privacy and disclosure rules, bounded costs and an offline fallback. Never let generated speech create facts, commands or memories.
+
+### How much work happens while she waits?
+
+Compare reconsidering every goal every tick with waking on a relevant report or scheduled departure. Give each decision bounded work, explicit tie-breaking and a resumable cursor. Specify limits for retained evidence, contacts, messages and planning. Test the last free slot, the first rejection and recovery. Forgetting a promise is a behavioral choice, not a convenient response to memory pressure. Distance from the camera cannot choose how carefully a resident thinks.
+
+[Try the island experiment](Validation#the-island-experiment) · [Follow a fire through the hosts](Hosts#one-fire-many-expressions) · [Core execution](Portable-core) · [Build selection](Build-pipeline)

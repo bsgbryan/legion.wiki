@@ -35,3 +35,7 @@ Bryan Maynard approved the eleven ahead-of-time specialization deliverables. Cha
 ## Illustrated runtime tour
 
 At Bryan Maynard’s request, ChatGPT extends the existing wiki documentation from `0ab6fcc` in `Home.md`, `Portable-core.md`, `Specialization.md` and `Provenance.md`. Original teaching examples and diagrams based on the Legion core and specialization tests. This is documentation under the recorded terms, not a new grant, new gameplay or approval of the future host ABI.
+
+## Worlds without players
+
+Bryan Maynard approved independent worlds, composable participation, model-free autonomy and the island integration goal. ChatGPT extended the existing wiki from `3aca528` in `Home.md`, `Architecture.md`, `Hosts.md`, `Build-pipeline.md`, `Validation.md` and `Provenance.md` with original examples, diagrams and proposed checks. Existing documentation terms above apply. No outside implementation, new grant, shipped world contract or approval to run a model.

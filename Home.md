@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 
-# Legion: one game, two hosts
+# Legion: a world of its own
+
+Leave an island alone overnight. Come back to find a long queue for the ferry. Did the bridge fall? Who knows? Did the ferry operator hear about it before you did?
+
+Bryan Maynard’s goal for Legion is to describe and run worlds whether you play, watch or leave them alone. Start with [the island](https://github.com/bsgbryan/legion/blob/main/ARCHITECTURE.md#a-world-without-a-player), [follow a warning](Architecture#who-told-the-ferry-operator), then [try to catch a leak](Validation#the-island-experiment). These are design exercises. The [roadmap](Build-pipeline#proposed-sequence-not-a-release-commitment) separates them from what runs today.
+
+## A game you can describe
 
 “Give the player ten more points of maximum health when they touch a red crystal.” Should the crystal heal them too?
 
@@ -19,7 +25,7 @@ Start with **[Compositions: from a sentence to a game mechanic](Compositions)**.
 | What must agree exactly, including after a restore? | [Determinism and saves](Determinism) |
 | Which calls and errors cross the boundary? | [Typed host contract](Host-ABI) |
 | How do Frea and HOS use the same rules? | [Host integration](Hosts) |
-| What would demonstrate that it works? | [Shared game and phase gates](Validation) |
+| What would demonstrate that it works? | [Island experiment and phase gates](Validation) |
 | Who made the decisions and what terms apply? | [History and provenance](Provenance) |
 
 The [HOS companion page](https://github.com/bsgbryan/hos/wiki/Legion-and-HOS) covers the kernel side.

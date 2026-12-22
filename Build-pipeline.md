@@ -53,6 +53,17 @@ Aim to specialize approved Rust systems ahead of time, including only required b
 
 ## Proposed sequence, not a release commitment
 
-Phase 23 delivered the [portable core](Portable-core). Phase 24 delivered [Composition semantics](Composition-contracts) and four worked mechanics. Phase 25 delivered [structured discovery and reuse](Discovery-and-reuse). Phase 26 delivered [resolved definitions and binary manifests](Reproducible-builds). Phase 27 delivered [agent tools and human review](Authoring-protocol). Phase 28 delivered [closed village specialization](Specialization). Proposed next steps are Frea integration (29), HOS application SDK (30), then a shared game on both hosts (31). Develop deterministic operations before building an AI interface around them.
+Phase 23 delivered the [portable core](Portable-core). Phase 24 delivered [Composition semantics](Composition-contracts) and four worked mechanics. Phase 25 delivered [structured discovery and reuse](Discovery-and-reuse). Phase 26 delivered [resolved definitions and binary manifests](Reproducible-builds). Phase 27 delivered [agent tools and human review](Authoring-protocol). Phase 28 delivered [closed village specialization](Specialization). Develop deterministic operations before building an AI interface around them.
+
+Bryan Maynard chose a persistent, observable world as the first shared destination. **Design the world contract before the host interface.** Otherwise a convenient first function like “advance one player frame” might accidentally require both a player and a display.
+
+| Proposed phase | Question to settle | Evidence to seek |
+|---|---|---|
+| 29 · [World contract](https://github.com/bsgbryan/legion/blob/main/ARCHITECTURE.md#a-world-without-a-player) | What persists when nobody is connected? | Small headless proofs of time, identity, knowledge, participation, bounded work and compatible restore. No production ABI yet. |
+| 30 · [Frea](Hosts#frea-as-a-black-box-client) | Can a browser join, present and leave safely? | Versioned Wasm interface and typed SDK, real browser tests, ordered input, permitted views, recovery and measured transfer costs. Review migration separately. |
+| 31 · [HOS](Hosts#hos-application-boundary) | Can a native host run the same rules within its limits? | Application lifecycle, explicit grants, bounded scheduling, checkpoint handoff and both emulated boards. |
+| 32 · [Persistent island](Validation#the-island-experiment) | Does the same history survive a change of perspective? | Unattended, observed and inhabited runs; native and browser cross-restore with authorized 2D and 3D views. |
+
+The island needs neither a quest nor a GPU driver. Nested simulations, branching histories, optional language realization, shader generation and accelerated physics are research questions, not dependencies of Phase 29.
 
 **Consult Bryan before permanent catalog storage, changing durable identity or incompatible format changes.** The [v1 specification](https://github.com/bsgbryan/legion/blob/main/FORMAT.md) defines the current build inputs, ordering and binary layout.
