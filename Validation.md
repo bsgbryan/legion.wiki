@@ -76,3 +76,9 @@ When traces disagree, find the first divergent completed tick. Compare pending w
 ## Keep the smaller game regression
 
 Replay the [door example](Locked-door) from a compatible checkpoint and input recording. Compare logical state and ordered events after each tick on native Rust, browser Wasm and the Pi targets. Vary draw frequency and scheduling without changing inputs. Locate the first divergence, not just the final score. Cross-restore in both directions and reject incompatible saves without modifying live state. These remain acceptance criteria, not results.
+
+## Before the ferry moves
+
+From a trusted Legion 0.8.0 checkout, try `cargo run --locked -p legion-gameplay --example evening`. Which release spot would you choose if the current changed without warning? Mira tries 4 again, reaches Reeds, then tries 5 to reach Willow. The boat can look identical before and after a decision. Save both: a committed trip resumes with motion, not another choice. `make test_river` checks the native/Wasm histories with differently timed evenings and an attachment-free control. See [the contract and limits](https://github.com/bsgbryan/legion/blob/main/RIVER.md). No browser bridge or permanent save format is implied.
+
+What if someone is speaking when the light catches the Western Reach? Compare river probes 6 and 7. In both, Mira has agreed to listen. In 6 the speaker continues through the observation; in 7 they pause just before it. Predict tomorrow’s cloudy choice in the full profile: Willow after uninterrupted speech, the Reach after the pause. Check tag 5 and the learning bytes, too. Missing the light must not teach her it was dark. Probe 8 keeps the speech but removes the agreement. What changes?

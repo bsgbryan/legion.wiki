@@ -60,6 +60,7 @@ Bryan Maynard chose a persistent, observable world as the first shared destinati
 | Phase (30–32 proposed) | Question | Evidence |
 |---|---|---|
 | 29 · [World contract](https://github.com/bsgbryan/legion/blob/main/WORLD.md) | What persists when nobody is connected? | 0.7.0: [the headless Ferry](Validation#the-island-experiment) tests time, identity, knowledge, participation, bounded work and compatible restore. Handwritten proof, not new manifest lowering or a production ABI. |
+| 29.5 · [A Life of Her Own](Validation#before-the-ferry-moves) | Does a remembered evening affect a later choice? | 0.8.0 headless river, separate from F29 and production hosts. |
 | 30 · [Frea](Hosts#frea-as-a-black-box-client) | Can a browser join, present and leave safely? | Versioned Wasm interface and typed SDK, real browser tests, ordered input, permitted views, recovery and measured transfer costs. Review migration separately. |
 | 31 · [HOS](Hosts#hos-application-boundary) | Can a native host run the same rules within its limits? | Application lifecycle, explicit grants, bounded scheduling, checkpoint handoff and both emulated boards. |
 | 32 · [Persistent island](Validation#the-island-experiment) | Does the same history survive a change of perspective? | Unattended, observed and inhabited runs; native and browser cross-restore with authorized 2D and 3D views. |

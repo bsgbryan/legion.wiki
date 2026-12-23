@@ -40,3 +40,7 @@ In the [Ferry proof](https://github.com/bsgbryan/legion/blob/main/WORLD.md#10-fe
 Keep fixture identity, seed and batches. Compare canonical bytes and ordered event lists tick by tick; digests can locate a candidate mismatch, but inspect the actual differing fields. Report the earliest tick, entity/component or event index, expected and observed values, target, plan and toolchain. Replay from the preceding good checkpoint. If state matches but events differ, check emission order before debugging the renderer.
 
 [Host contract](Host-ABI) · [Platform responsibilities](Hosts)
+
+## Move the warning
+
+A predictable answer need not be a scripted answer. Give the operator the report at 12; the one decision opportunity is at 13. Move the delivery to 17 and predict 18 before running the test. Withhold it, or hold the decision, and no request follows. Test the predicted times; never put those answers into the decision rule, even for a prototype. In [the river experiment](Validation#before-the-ferry-moves), move dusk instead.

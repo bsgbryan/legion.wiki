@@ -47,3 +47,7 @@ Bryan Maynard approved the world contract plan. ChatGPT extended existing wiki g
 ## Phase 29 · Headless Ferry evidence
 
 Bryan Maynard approved the headless Ferry deliverables. ChatGPT extended existing wiki documentation from `931ffae` in `Home.md`, `Architecture.md`, `Portable-core.md`, `Build-pipeline.md`, `Validation.md`, `Host-ABI.md`, `Determinism.md` and `Provenance.md`. Original explanations of the Legion 0.7.0 fixture, measured checks and limits under the existing terms. No imported implementation, grant change or publication approval.
+
+## A Life of Her Own · 0.8.0
+
+Bryan Maynard approved the headless river experiment and evidence-driven decisions, including prototypes. ChatGPT extended Home.md, Validation.md, Determinism.md, Build-pipeline.md and Provenance.md from 579bbba with original guidance on the existing Legion demonstration and tests. Existing wiki terms, no imported content, new grant or publication authorization.
