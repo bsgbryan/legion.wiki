@@ -51,3 +51,7 @@ Bryan Maynard approved the headless Ferry deliverables. ChatGPT extended existin
 ## A Life of Her Own · 0.8.0
 
 Bryan Maynard approved the headless river experiment and evidence-driven decisions, including prototypes. ChatGPT extended Home.md, Validation.md, Determinism.md, Build-pipeline.md and Provenance.md from 579bbba with original guidance on the existing Legion demonstration and tests. Existing wiki terms, no imported content, new grant or publication authorization.
+
+## Something Worth Seeing · 0.9.0
+
+Bryan Maynard approved the headless account, inquiry and verification experiment. ChatGPT extended Home.md, Build-pipeline.md, Validation.md and Provenance.md from 54bacd1 using original instructions and the observed Legion story example. Existing wiki terms; no imported material, game release or publication approval.
