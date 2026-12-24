@@ -98,3 +98,7 @@ Suppose the ferry regular slips past while Mira is listening to someone. Would h
 The narrator rewinds to the same dawn. Watching the empty landing produces Absent; listening produces Unknown, even when someone walks past. The two listening records must match, all 136 bytes. When the regular returns after a watched absence, look for the original unanswered tick. Recognizing someone today cannot tell you where they were yesterday.
 
 Run `make test_river`. Compare cases 14 and 15 at byte 129 after the middle sample, before closing. If both have complete coverage, check that speech overlaps an accepted exchange. Case 20 moves the arrival to closing: it must still count. See the [contract and measurements](https://github.com/bsgbryan/legion/blob/main/RIVER.md#dock-verification). The regular profile covered 1,818 boundaries on each target and 11,970 restores each way. This trusted probe is not a camera, browser test or permanent save format.
+
+## Design reports
+
+Run `make test_protocol` for CLI/MCP packet parity, decision supersession, stale constraints and error recovery on disposable copies. `make test_authoring` compares native/Wasm observations against independent expected results, including the unresolved choice and unsupported GPU. `make test` also runs withheld-card, bounds, stress and omission controls. These check deterministic tooling, not how well a model understands the request. [Try the fork](Authoring-protocol#what-did-you-have-in-mind).

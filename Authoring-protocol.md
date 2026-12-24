@@ -30,8 +30,21 @@ Use `build.plan`, `build.estimate` and `build.explain` for selected bindings, la
 
 ## Connecting an agent
 
-`legion mcp ROOT` exposes 24 tools as of 0.6.0 over local stdio, including `legion_change_propose` and `legion_change_validate`. It cannot apply or recover. MCP is the transport; LAP is the authoring contract. Synchronous work cannot be interrupted by a later cancellation. Editor configuration needs separate consent. Check which tools and project information a provider can access: other shell or file tools do not inherit these restrictions.
+`legion mcp ROOT` exposes 26 tools as of 0.11.0 over local stdio, including `legion_change_propose` and `legion_change_validate`. It cannot apply or recover. MCP is the transport; LAP is the authoring contract. Synchronous work cannot be interrupted by a later cancellation. Editor configuration needs separate consent. Check which tools and project information a provider can access: other shell or file tools do not inherit these restrictions.
 
 The compiled village profile permits only two source files, the lock and optional history. Rust hosts can supply reviewed contracts. No arbitrary plugins, automatic code generation or persistent proposal database. Use a trusted local Unix directory with cooperating writers. Preserve interrupted journals for explicit terminal recovery. Atomic multi-file visibility to unrelated readers and physical power-loss durability are not guaranteed.
 
 [Hands-on guide and optional Zed settings](https://github.com/bsgbryan/legion/blob/main/AUTHORING.md) · [LAP v1 reference](https://github.com/bsgbryan/legion/blob/main/PROTOCOL.md) · [Specialization](Specialization)
+
+## What Did You Have in Mind?
+
+Start at 3/10 health. Someone asks for a stronger crystal. Should ten more points take us to 3/20 or 13/20? From a trusted Legion 0.11.0 checkout with the Rust toolchain, run:
+
+```sh
+cargo build --locked -p legion-cli
+target/debug/legion design.review crates/composition/examples/village 'intent=A stronger crystal' effects=max-health alternative=heal
+```
+
+The agent proposes those effect keys. The checker leaves the fork open even though only one branch has a matching contract. Remove `alternative=heal` and add `budget=1`. An incomplete search cannot justify adding new behavior. Remove the budget to recover. Try `target=gpu`: the grant and the flash have different failure rules, but neither has a reviewed GPU path.
+
+`design.packet` returns only public fixture cards and computation facts. It does not isolate an agent. See [the trial boundaries](https://github.com/bsgbryan/legion/blob/main/AUTHORING.md#independent-artifact-only-trial-future-not-run) and [protocol](https://github.com/bsgbryan/legion/blob/main/PROTOCOL.md#design-investigation--design-1). No model evaluation or captain trial result is claimed.

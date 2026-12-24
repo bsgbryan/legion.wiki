@@ -59,3 +59,7 @@ Bryan Maynard approved the headless account, inquiry and verification experiment
 ## The Empty Place on the Dock · 0.10.0
 
 From ccae451, Mira (ChatGPT) extended Home.md, Build-pipeline.md, Validation.md and Provenance.md using the approved headless experiment, source 53c63bb and native/Wasm results. Original guidance under existing wiki terms; no imported material, new licensing boundary or publication approval.
+
+## What Did You Have in Mind? · 0.11.0
+
+From dff834f, Mira (ChatGPT) extended Home.md, Authoring-protocol.md, Build-pipeline.md, Validation.md and Provenance.md for Bryan Maynard’s approved hosted design investigation, based on dbd1551. Original instructions under existing wiki terms. No private request, agent trial, external source, new grant or publication permission.
