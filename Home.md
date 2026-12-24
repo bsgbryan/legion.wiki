@@ -6,6 +6,8 @@ Leave an island alone overnight. Come back to find a long queue for the ferry. D
 
 Bryan Maynard’s goal for Legion is to describe and run worlds whether you play, watch or leave them alone. Start with [the island](https://github.com/bsgbryan/legion/blob/main/ARCHITECTURE.md#a-world-without-a-player), [follow a warning](Architecture#who-told-the-ferry-operator), then [try to catch a leak](Validation#the-island-experiment). The headless warning now runs in native Rust and Wasm. The larger island and its graphical hosts are still proposals. The [roadmap](Build-pipeline#proposed-sequence-not-a-release-commitment) separates them from what runs today.
 
+[The Empty Place on the Dock](Validation#the-empty-place-on-the-dock) lets you change who walks past without changing what Mira knows. Try the 0.10.0 headless experiment.
+
 [Something Worth Seeing](Validation#something-worth-seeing) asks why Mira visits the same bend three times when her attachment to it is still zero. Try the headless 0.9.0 experiment.
 
 In 0.8.0, [follow Mira to the bend](Validation#before-the-ferry-moves). What happens when the current changes but her chart does not?
@@ -16,7 +18,7 @@ In 0.8.0, [follow Mira to the bend](Validation#before-the-ferry-moves). What hap
 
 Start with **[Compositions: from a sentence to a game mechanic](Compositions)**. Follow one idea through clarification, reuse, tests and a change of mind. Then [try a locked door](Locked-door) to see why drawing twice must never collect an item or spend a key twice.
 
-**Legion 0.9.0** combines the [portable ECS](Portable-core) with a separate Rust library for [Composition contracts](Composition-contracts). Try the village example to see four mechanics resolve into a single ordered plan. The contract checker stops at a plan. The village compiler takes the next step. Try [discovery and reuse](Discovery-and-reuse) to see seven requests checked against the village. [Build the village manifest](Reproducible-builds) from editable definitions and a deterministic lock. Use the [authoring protocol](Authoring-protocol) to inspect and propose edits through a local CLI or external agent. Run the [specialization matrix](Specialization) to see actual gameplay compiled for native Rust and Wasm. The first-party conversation UI and Frea SDK remain future work.
+**Legion 0.10.0** combines the [portable ECS](Portable-core) with a separate Rust library for [Composition contracts](Composition-contracts). Try the village example to see four mechanics resolve into a single ordered plan. The contract checker stops at a plan. The village compiler takes the next step. Try [discovery and reuse](Discovery-and-reuse) to see seven requests checked against the village. [Build the village manifest](Reproducible-builds) from editable definitions and a deterministic lock. Use the [authoring protocol](Authoring-protocol) to inspect and propose edits through a local CLI or external agent. Run the [specialization matrix](Specialization) to see actual gameplay compiled for native Rust and Wasm. The first-party conversation UI and Frea SDK remain future work.
 
 **Try a prediction.** A gate opens on the third rule of a seven-rule tick. Should the player be able to see it yet? [Trace a tick through both Rust APIs](https://github.com/bsgbryan/legion/blob/main/ARCHITECTURE.md) or [see what happens when we remove the repair shop](Specialization).
 

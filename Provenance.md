@@ -55,3 +55,7 @@ Bryan Maynard approved the headless river experiment and evidence-driven decisio
 ## Something Worth Seeing · 0.9.0
 
 Bryan Maynard approved the headless account, inquiry and verification experiment. ChatGPT extended Home.md, Build-pipeline.md, Validation.md and Provenance.md from 54bacd1 using original instructions and the observed Legion story example. Existing wiki terms; no imported material, game release or publication approval.
+
+## The Empty Place on the Dock · 0.10.0
+
+From ccae451, Mira (ChatGPT) extended Home.md, Build-pipeline.md, Validation.md and Provenance.md using the approved headless experiment, source 53c63bb and native/Wasm results. Original guidance under existing wiki terms; no imported material, new licensing boundary or publication approval.

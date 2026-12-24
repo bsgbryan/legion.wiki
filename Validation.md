@@ -90,3 +90,11 @@ Why would Mira visit a place she has never seen in the right light? With the [Le
 In the silent control she explores Willow. When she hears the account she tries the Reach. In the last run look for a cloudy visit, then another trip to the Reach. What was her attachment **before** that third departure? Zero. Only the question brought her back. Clear darkness would have answered the question about this visit, not disproved an earlier observation.
 
 Try `make test_river` on a trusted checkout. Probe 11 changes the report to Reeds. Probe 12 has cloud, then light. If a restore repeats the report, check the stage and receipt time in [RIV2](https://github.com/bsgbryan/legion/blob/main/RIVER.md#riv2--trusted-fixture-only) and resume with the next sample, not another copy of the offer. The 104-byte trusted record is not a player view or a migration of RIV1. The explorer profile omits attachment and can still investigate. These tests exercise native Rust and Wasm, not a browser host.
+
+## The Empty Place on the Dock
+
+Suppose the ferry regular slips past while Mira is listening to someone. Would her checkpoint differ from a morning when the regular never came? Try `cargo run --locked -p legion-gameplay --example dock` with the [Legion toolchain](https://github.com/bsgbryan/legion#readme) at 0.10.0.
+
+The narrator rewinds to the same dawn. Watching the empty landing produces Absent; listening produces Unknown, even when someone walks past. The two listening records must match, all 136 bytes. When the regular returns after a watched absence, look for the original unanswered tick. Recognizing someone today cannot tell you where they were yesterday.
+
+Run `make test_river`. Compare cases 14 and 15 at byte 129 after the middle sample, before closing. If both have complete coverage, check that speech overlaps an accepted exchange. Case 20 moves the arrival to closing: it must still count. See the [contract and measurements](https://github.com/bsgbryan/legion/blob/main/RIVER.md#dock-verification). The regular profile covered 1,818 boundaries on each target and 11,970 restores each way. This trusted probe is not a camera, browser test or permanent save format.
