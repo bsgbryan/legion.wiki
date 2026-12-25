@@ -67,3 +67,5 @@ From dff834f, Mira (ChatGPT) extended Home.md, Authoring-protocol.md, Build-pipe
 At 3d4bb6d Mira (ChatGPT) extended Authoring-protocol.md and Provenance.md for Bryan Maynard’s approved clarification and discovery guidance. Original hypothetical party and visitor log examples under existing wiki terms; no trial data, implementation or new grant.
 
 At c647cd3 Mira (ChatGPT) extended Home.md and Provenance.md with Bryan Maynard’s runtime vision under existing wiki terms. No new grant or implementation.
+
+At dae9bc5 Mira (ChatGPT) extended Validation.md and Provenance.md to distinguish Bryan Maynard’s authoring effectiveness goal from automated software checks. Original guidance, existing terms, no experiment results.

@@ -102,3 +102,5 @@ Run `make test_river`. Compare cases 14 and 15 at byte 129 after the middle samp
 ## Design reports
 
 Run `make test_protocol` for CLI/MCP packet parity, decision supersession, stale constraints and error recovery on disposable copies. `make test_authoring` compares native/Wasm observations against independent expected results, including the unresolved choice and unsupported GPU. `make test` also runs withheld-card, bounds, stress and omission controls. These check deterministic tooling, not how well a model understands the request. [Try the fork](Authoring-protocol#what-did-you-have-in-mind).
+
+[Did we help the author?](https://github.com/bsgbryan/legion/blob/main/AUTHORING.md#did-we-help-the-author) is a separate research question. A build can pass while an author loses control of a decision. Compare results by task and audience, keep failures visible and never require live model access to run the software tests.
