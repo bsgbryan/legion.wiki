@@ -2,6 +2,8 @@
 
 # Legion: a world of its own
 
+**HOS is a bare-metal runtime for Legion. Frea is a browser runtime for Legion.** That’s Bryan Maynard’s vision. The hosts may draw different rivers; they shouldn’t tell different histories. Today HOS pins the portable core and Frea has browser experiments, not a shared production host contract.
+
 Leave an island alone overnight. Come back to find a long queue for the ferry. Did the bridge fall? Who knows? Did the ferry operator hear about it before you did?
 
 Bryan Maynard’s goal for Legion is to describe and run worlds whether you play, watch or leave them alone. Start with [the island](https://github.com/bsgbryan/legion/blob/main/ARCHITECTURE.md#a-world-without-a-player), [follow a warning](Architecture#who-told-the-ferry-operator), then [try to catch a leak](Validation#the-island-experiment). The headless warning now runs in native Rust and Wasm. The larger island and its graphical hosts are still proposals. The [roadmap](Build-pipeline#proposed-sequence-not-a-release-commitment) separates them from what runs today.
