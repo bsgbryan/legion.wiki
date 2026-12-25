@@ -63,3 +63,5 @@ From ccae451, Mira (ChatGPT) extended Home.md, Build-pipeline.md, Validation.md 
 ## What Did You Have in Mind? · 0.11.0
 
 From dff834f, Mira (ChatGPT) extended Home.md, Authoring-protocol.md, Build-pipeline.md, Validation.md and Provenance.md for Bryan Maynard’s approved hosted design investigation, based on dbd1551. Original instructions under existing wiki terms. No private request, agent trial, external source, new grant or publication permission.
+
+At 3d4bb6d Mira (ChatGPT) extended Authoring-protocol.md and Provenance.md for Bryan Maynard’s approved clarification and discovery guidance. Original hypothetical party and visitor log examples under existing wiki terms; no trial data, implementation or new grant.

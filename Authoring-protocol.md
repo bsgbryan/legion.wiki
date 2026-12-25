@@ -47,4 +47,8 @@ target/debug/legion design.review crates/composition/examples/village 'intent=A 
 
 The agent proposes those effect keys. The checker leaves the fork open even though only one branch has a matching contract. Remove `alternative=heal` and add `budget=1`. An incomplete search cannot justify adding new behavior. Remove the budget to recover. Try `target=gpu`: the grant and the flash have different failure rules, but neither has a reviewed GPU path.
 
+Now let a party find the crystal. Can the second player pick it up after the first? Ask that before designing a record for each player. Propose leaving the health gain alone, but flag any conflict and wait for agreement.
+
+**Discover generously. Reuse conservatively.** A visitor log might help us remember who picked up a crystal. Does it record pickups, or only who walked past? Check the effect and permissions before selecting it. See [what a match establishes](https://github.com/bsgbryan/legion/blob/main/AUTHORING.md#discover-generously-reuse-conservatively).
+
 `design.packet` returns only public fixture cards and computation facts. It does not isolate an agent. See [the trial boundaries](https://github.com/bsgbryan/legion/blob/main/AUTHORING.md#independent-artifact-only-trial-future-not-run) and [protocol](https://github.com/bsgbryan/legion/blob/main/PROTOCOL.md#design-investigation--design-1). No model evaluation or captain trial result is claimed.
